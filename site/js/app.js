@@ -179,7 +179,7 @@ async function participacao(c, uf) {
     (n > 0 && resto > 0.0005 ? linha(`Outras ${nf(0).format(n)} operadoras`, resto, null) : "");
   const hhi = ops.reduce((s, o) => s + (o.participacao * 100) ** 2, 0), top3 = ops.slice(0, 3).reduce((s, o) => s + o.participacao, 0);
   const conc = hhi > 2500 ? "muito concentrado" : hhi > 1500 ? "concentrado" : "pouco concentrado";
-  $("[data-share-nota]").textContent = `Mercado ${conc}: as 3 maiores têm ${pct(top3, 0)} dos ${mil(d.clientes)} clientes, em jun/2026. Toque numa operadora para compará-la.`;
+  $("[data-share-nota]").textContent = `Mercado ${conc}: as 3 maiores têm ${pct(top3, 0)} dos ${mil(d.clientes)} clientes, em set/2026. Toque numa operadora para compará-la.`;
 }
 function graficoMapa(c) {
   const { largura: W, altura: H, caminhos } = c.mapa;
@@ -288,7 +288,7 @@ const LINHAS = [
   ["vidas", "Clientes no estado", (o) => o.vidas, (v) => mil(v), ""],
   ["participacao", "Participação de mercado no estado", (o) => o.participacao, (v) => pct(v), ""],
   ["cresc_12m", "Crescimento de clientes em 12 meses", (o) => o.cresc_12m, (v) => (v == null ? "—" : sinal(v * 100) + "%"), "maior"],
-  ["rec_por_mil", "Reclamações por mil clientes, por ano", (o) => o.rec_por_mil, (v) => num(v, 1), "menor", "NIP/ANS, jul/2025 a jun/2026; oscila em carteiras pequenas"],
+  ["rec_por_mil", "Reclamações por mil clientes, por ano", (o) => o.rec_por_mil, (v) => num(v, 1), "menor", "NIP/ANS, out/2025 a set/2026; oscila em carteiras pequenas"],
   ["resolvidas", "Reclamações resolvidas na mediação", (o) => o.resolvidas, (v) => pct(v, 0), "maior", "Fórmula da ANS"],
   ["tema", "Motivo mais comum de reclamação", (o) => (o.temas[0] ? tema(o.temas[0][0]) : null), (v) => v ?? "—", ""],
   ["hospitais", "Hospitais na rede no estado", (o) => o.hospitais, (v) => num(v), "maior", "Em pelo menos um plano ativo; não mede qualidade"],
@@ -384,7 +384,7 @@ const IND = [
   ["indice_desp_adm", "Quanto vai para administração", "pct", "menor", "Despesas administrativas sobre as receitas"],
   ["receita_vida_mes", "Receita por cliente, por mês", "brl", "", "Contraprestações por cliente médio"],
   ["custo_vida_mes", "Custo assistencial por cliente, por mês", "brl", "", "Eventos por cliente médio"],
-  ["cresc_vidas_12m", "Crescimento de clientes em 12 meses", "pct", "maior", "Brasil, jun/2026 sobre jun/2025"],
+  ["cresc_vidas_12m", "Crescimento de clientes em 12 meses", "pct", "maior", "Brasil, set/2026 sobre set/2025"],
   ["pct_59mais", "Clientes com 59 anos ou mais", "pct", "", "Última faixa de reajuste da ANS"],
   ["igr_12m", "Reclamações por 100 mil clientes, por mês", "num1", "menor", "IGR da ANS, Brasil"],
   ["idss", "Nota de qualidade da ANS (0 a 1)", "num3", "maior", "IDSS 2025, ano-base 2024"],
@@ -463,7 +463,7 @@ async function abrirFicha(reg, rolar = true) {
   alvo.innerHTML = `
     <header class="ficha-cabeca">
       <h3>${esc(o.nome)}</h3>
-      <p class="ficha-perfil">${esc(o.modalidade)}, porte ${esc(o.porte.toLowerCase())}, registro ANS ${o.reg}, sede em ${esc(o.uf_sede || "—")}${o.vidas ? `, ${num(o.vidas)} clientes no Brasil em jun/2026` : ""}.</p>
+      <p class="ficha-perfil">${esc(o.modalidade)}, porte ${esc(o.porte.toLowerCase())}, registro ANS ${o.reg}, sede em ${esc(o.uf_sede || "—")}${o.vidas ? `, ${num(o.vidas)} clientes no Brasil em set/2026` : ""}.</p>
       <p class="ficha-aviso">${aviso}</p>
     </header>
     <div class="ficha-grade">

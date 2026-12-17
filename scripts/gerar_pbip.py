@@ -106,8 +106,8 @@ medida("dOperadora", "4. Operadoras", "Operadoras no ranking",
        "CALCULATE ( COUNTROWS ( dOperadora ), dOperadora[RANKING_OK] = TRUE () )", "#,0",
        "Ativas, ≥ 1.000 vidas médicas, receita nos últimos 12 meses e sinistralidade entre 30% e 150%.")
 for nome, cond, desc in [
-        ("% com prejuízo na operação", "dOperadora[resultado_operacional] < 0", "Resultado da operação negativo nos 12 meses até jun/2026."),
-        ("% com prejuízo no fim", "dOperadora[resultado_liquido] < 0", "Lucro líquido negativo nos 12 meses até jun/2026."),
+        ("% com prejuízo na operação", "dOperadora[resultado_operacional] < 0", "Resultado da operação negativo nos 12 meses até set/2026."),
+        ("% com prejuízo no fim", "dOperadora[resultado_liquido] < 0", "Lucro líquido negativo nos 12 meses até set/2026."),
         ("% salvas pelas aplicações", "dOperadora[resultado_operacional] < 0 && dOperadora[resultado_liquido] > 0",
          "Prejuízo na operação, mas lucro no fim graças ao resultado financeiro.")]:
     medida("dOperadora", "4. Operadoras", nome,

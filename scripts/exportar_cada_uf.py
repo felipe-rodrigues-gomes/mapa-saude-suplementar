@@ -1,7 +1,7 @@
 """Capítulo 1 por estado: mensalidade média, para onde ela vai e o lucro das operadoras com os clientes do estado.
 
 A ANS publica as contas por operadora, não por estado. Estimativa: cada conta de cada operadora
-(12 meses até jun/2026, mesmas contas do Brasil em exportar_site.py) é repartida entre os estados
+(12 meses até set/2026, mesmas contas do Brasil em exportar_site.py) é repartida entre os estados
 pela parte dos clientes de plano médico que ela tem em cada um (média de set/25, dez/25, mar/26 e jun/26).
 Mensalidade média = contraprestações efetivas do estado ÷ clientes médios do estado ÷ 12.
 Saída: site/dados/cada_uf.json
@@ -22,11 +22,11 @@ def contas(z):
     return x.assign(v=num_br(x.VL_SALDO_FINAL)).groupby(["REG", "CD_CONTA_CONTABIL"]).v.sum()
 
 
-s = contas("2T2026").add(contas("4T2025"), fill_value=0).sub(contas("2T2025"), fill_value=0)
+s = contas("3T2026").add(contas("4T2025"), fill_value=0).sub(contas("3T2025"), fill_value=0)
 s = s.unstack(fill_value=0).reindex(columns=CONTAS, fill_value=0)
 
 ben = pd.read_parquet(TRATADOS / "fato_beneficiarios.parquet")
-ben = ben[(ben.COBERTURA == "MH") & ben.REG.isin(mhreg) & ben.COMPETENCIA.isin(["202509", "202512", "202603", "202606"])]
+ben = ben[(ben.COBERTURA == "MH") & ben.REG.isin(mhreg) & ben.COMPETENCIA.isin(["202512", "202603", "202606", "202609"])]
 ben["UF"] = ben.UF.astype(str)
 vid = ben.groupby(["REG", "UF", "COMPETENCIA"], observed=True).ATIVOS.sum().groupby(["REG", "UF"], observed=True).mean()
 vid = vid[vid > 0]

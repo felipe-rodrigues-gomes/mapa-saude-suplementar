@@ -175,7 +175,7 @@ def pagina_gancho():
                      "Receitas − despesas − impostos e participações (contas 3 − 4 − 61), soma de 2021 a 2025. Bate com os números divulgados pela ANS."))
     vs.append(cartao(p, "c_salvas", 950, 118, 298, 100, 13, "dOperadora", "% salvas pelas aplicações",
                      "só lucram graças às aplicações", COR["destaque"], 30,
-                     "Operadoras do ranking com resultado da operação negativo e lucro líquido positivo nos 12 meses até jun/2026."))
+                     "Operadoras do ranking com resultado da operação negativo e lucro líquido positivo nos 12 meses até set/2026."))
     # gráfico combinado: operação e aplicações em colunas, lucro em linha
     combo = {"visualType": "lineClusteredColumnComboChart",
              "query": {"queryState": {
@@ -292,15 +292,15 @@ def pagina_ficha():
                           "legend": [props(show=False)],
                           "categoryAxis": [props(fontSize=9, showAxisTitle=False, labelColor=cor(COR["cinza"]))],
                           "valueAxis": [props(show=False)]},
-              "visualContainerObjects": container("Como paga a rede (12 meses até jun/2026)",
+              "visualContainerObjects": container("Como paga a rede (12 meses até set/2026)",
                                                   "Parte dos eventos conhecidos ou avisados paga em cada forma ao prestador (contas 4111 a 4119 do DIOPS), 12 meses."),
               "drillFilterOtherVisuals": True}
     v = visual(p, "barras_rede", 862, 346, 386, 238, 12, barras)
-    v["filterConfig"] = {"filters": [_fix_source(filtro_coluna("dTrimestre", "PERIODO", ["'2026T2'"], "f_periodo"))]}
+    v["filterConfig"] = {"filters": [_fix_source(filtro_coluna("dTrimestre", "PERIODO", ["'2026T3'"], "f_periodo"))]}
     vs.append(v)
     vs.append(texto(p, "rodape", 32, 596, 1216, 110, 30, [
         ("Como ler", 11, COR["tinta"], True),
-        ("Contabilidade, carteira e reclamações: 12 meses até jun/2026. Nota de qualidade (IDSS): 2025, ano-base 2024. Glosa: 2º semestre de 2025. "
+        ("Contabilidade, carteira e reclamações: 12 meses até set/2026. Nota de qualidade (IDSS): 2025, ano-base 2024. Glosa: 2º semestre de 2025. "
          "SUS: atendimentos de 2024 identificados no ressarcimento. Uma operadora entra no ranking com 1.000 vidas médicas ou mais, balanço dos últimos 12 meses e sinistralidade entre 30% e 150%; "
          "as demais aparecem sem comparação, com o motivo.", 9, COR["cinza"], False),
         ("Fonte: ANS (DIOPS, SIB, IGR, IDSS, painel de glosas, ressarcimento ao SUS). Elaboração própria.", 8, COR["claro"], False)]))

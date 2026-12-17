@@ -1,7 +1,7 @@
 """Camada enxuta para o Power BI (dados/pbi/*.parquet). Só operadoras médico-hospitalares.
 
 dOperadora   operadora (cadastro + foto atual de ind_operadora)
-dTrimestre   trimestre 2021T1–2026T2
+dTrimestre   trimestre 2021T1–2026T3
 dCompetencia mês (fins de trimestre da carteira e meses do IGR)
 fContabil    operadora × trimestre (acumulado no ano e 12 meses; numeradores e denominadores)
 fCarteira    competência × operadora × contratação × faixa de reajuste (vidas médicas)
@@ -109,9 +109,9 @@ ind_def = [
     ("indice_desp_adm", "Quanto vai para administração", "Despesas administrativas ÷ (contraprestações efetivas + corresponsabilidade cedida + receitas administrativas), 12 meses.", "pct", "menor"),
     ("receita_vida_mes", "Receita por cliente, por mês", "Contraprestações efetivas 12 meses ÷ média de vidas médicas ÷ 12.", "brl", ""),
     ("custo_vida_mes", "Custo assistencial por cliente, por mês", "Eventos indenizáveis 12 meses ÷ média de vidas médicas ÷ 12.", "brl", ""),
-    ("cresc_vidas_12m", "Crescimento de clientes em 12 meses", "Vidas médicas jun/2026 ÷ jun/2025 − 1.", "pct", "maior"),
-    ("pct_59mais", "Clientes com 59 anos ou mais", "Faixa de reajuste da ANS, jun/2026.", "pct", ""),
-    ("igr_12m", "Reclamações por 100 mil clientes, por mês", "IGR da ANS ponderado de jul/2025 a jun/2026. Abaixo de 20 mil clientes o índice oscila muito.", "num1", "menor"),
+    ("cresc_vidas_12m", "Crescimento de clientes em 12 meses", "Vidas médicas set/2026 ÷ set/2025 − 1.", "pct", "maior"),
+    ("pct_59mais", "Clientes com 59 anos ou mais", "Faixa de reajuste da ANS, set/2026.", "pct", ""),
+    ("igr_12m", "Reclamações por 100 mil clientes, por mês", "IGR da ANS ponderado de out/2025 a set/2026. Abaixo de 20 mil clientes o índice oscila muito.", "num1", "menor"),
     ("idss", "Nota de qualidade da ANS (0 a 1)", "IDSS 2025, ano-base 2024.", "num3", "maior"),
     ("glosa_inicial", "Quanto da conta da rede é recusado (glosa)", "Glosa inicial, 2º semestre de 2025 (painel de glosas da ANS). Valores improváveis ficam em branco.", "pct", ""),
     ("tempo_pagamento_dias", "Dias para pagar a rede", "Tempo médio entre a cobrança do prestador e o pagamento, 2º semestre de 2025.", "num0", "menor"),

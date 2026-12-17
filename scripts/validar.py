@@ -13,7 +13,7 @@ glo = pd.read_parquet(TRATADOS / "fato_glosa.parquet")
 mh = con[con.SEGMENTO == "MH"]
 
 print("## 1. Sinistralidade médico-hospitalar × ANS (acumulado do período)")
-ans = {"2024T4": 83.8, "2025T2": 81.1, "2025T4": 81.7, "2026T2": 81.9}
+ans = {"2024T4": 83.8, "2025T2": 81.1, "2025T4": 81.7, "2026T2": 81.9, "2026T3": 82.6}   # 2026T3: painel da ANS de 08/12/2026, como noticiado
 g = mh.groupby("PERIODO")[["sinist_num_ytd", "sinist_den_ytd"]].sum()
 for p, a in ans.items():
     s = g.loc[p, "sinist_num_ytd"] / g.loc[p, "sinist_den_ytd"] * 100
@@ -27,11 +27,11 @@ for p, itens in ref.items():
     for c, a in itens.items():
         print(f"  {p} {c}: calculado R$ {x[c].sum() / 1e9:.2f} bi | ANS R$ {a} bi")
     print(f"  {p} operadoras com lucro: {(x.resultado_liquido_ytd > 0).mean():.1%} | índice combinado {x.comb_num_ytd.sum() / x.comb_den_ytd.sum():.1%}")
-x = mh[mh.PERIODO == "2026T2"]
-print(f"  despesas judiciais 12m até 2026T2: R$ {x.jud_total_12m.sum() / 1e9:.2f} bi ({x.jud_total_12m.sum() / x.desp_assist_12m.sum():.2%} dos eventos) | ANS ~R$ 5,2 bi, ~1,8%")
+x = mh[mh.PERIODO == "2026T3"]
+print(f"  despesas judiciais 12m até 2026T3: R$ {x.jud_total_12m.sum() / 1e9:.2f} bi ({x.jud_total_12m.sum() / x.desp_assist_12m.sum():.2%} dos eventos) | ANS ~R$ 5,2 bi, ~1,8%")
 
-print("\n## 2. Sinistralidade 12 meses por operadora — valores suspeitos (2026T2, médico-hospitalar)")
-u = mh[mh.PERIODO == "2026T2"].copy()
+print("\n## 2. Sinistralidade 12 meses por operadora — valores suspeitos (2026T3, médico-hospitalar)")
+u = mh[mh.PERIODO == "2026T3"].copy()
 print(f"  operadoras: {len(u)} | sem 12m: {u.sinistralidade_12m.isna().sum()} | denominador <= 0: {(u.sinist_den_12m <= 0).sum()}")
 print(f"  < 30%: {(u.sinistralidade_12m < .3).sum()} | > 150%: {(u.sinistralidade_12m > 1.5).sum()}")
 print(u.sort_values("sinistralidade_12m").dropna(subset=["sinistralidade_12m"])
@@ -52,7 +52,7 @@ m["dif_pct"] = (m.nosso / m.igr - 1) * 100
 print(f"  competência {ult}: {len(m)} operadoras | total nosso {m.nosso.sum()/1e6:.2f} mi × IGR {m.igr.sum()/1e6:.2f} mi")
 print(f"  |dif| < 1%: {(m.dif_pct.abs() < 1).mean():.1%} | |dif| > 5%: {(m.dif_pct.abs() > 5).sum()}")
 
-print("\n## 5. Cobertura dos indicadores nas operadoras médico-hospitalares com contábil em 2026T2")
+print("\n## 5. Cobertura dos indicadores nas operadoras médico-hospitalares com contábil em 2026T3")
 base = set(u.REG)
 cob = {
     "beneficiários (último mês)": set(b.index),
@@ -66,8 +66,8 @@ for k, s in cob.items():
     tem = base & s
     print(f"  {k}: {len(tem)}/{len(base)} operadoras ({rec[list(tem)].sum() / rec.sum():.1%} da receita)")
 
-print("\n## 6. Receita e custo por beneficiário/mês (12m até 2026T2, vidas médico-hospitalares médias)")
-comps = ["202506", "202509", "202512", "202603", "202606"]
+print("\n## 6. Receita e custo por beneficiário/mês (12m até 2026T3, vidas médico-hospitalares médias)")
+comps = ["202509", "202512", "202603", "202606", "202609"]
 vid = ben[ben.COMPETENCIA.isin(comps) & (ben.COBERTURA == "MH")].groupby(["REG", "COMPETENCIA"]).ATIVOS.sum().unstack()
 vid = vid[vid.notna().all(axis=1)].mean(axis=1).rename("vidas_media")
 x = u.set_index("REG").join(vid, how="inner")

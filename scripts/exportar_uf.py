@@ -2,7 +2,7 @@
 
 Concorrentes = operadoras médico-hospitalares com >= 1% dos clientes do estado OU >= 5 mil clientes nele,
 de qualquer porte. Ranking de reclamações só com >= 20 mil clientes no estado (abaixo disso o índice oscila).
-Indicadores do estado: clientes, participação, crescimento 12m, 59+, reclamações (NIP jul/25–jun/26) por mil
+Indicadores do estado: clientes, participação, crescimento 12m, 59+, reclamações (NIP out/25–set/26) por mil
 clientes por ano, resolução na mediação (fórmula da ANS), temas, ida ao SUS por possível falha de acesso (2024),
 hospitais na rede e preço de tabela (quando fato_rede / fato_preco existirem).
 Indicadores da operadora inteira (contábeis e de qualidade nacionais): vêm de ind_operadora.
@@ -42,11 +42,11 @@ rede = pd.read_parquet(TRATADOS / "fato_rede.parquet") if (TRATADOS / "fato_rede
 preco = pd.read_parquet(TRATADOS / "fato_preco.parquet") if (TRATADOS / "fato_preco.parquet").exists() else None
 print("rede:", rede is not None, "| preço:", preco is not None)
 
-# clientes por operadora × UF em jun/2026, jun/2025 e média dos 4 trimestres (denominador das reclamações)
+# clientes por operadora × UF em set/2026, set/2025 e média dos 4 trimestres (denominador das reclamações)
 v = ben.groupby(["REG", "UF", "COMPETENCIA"], observed=True).ATIVOS.sum().unstack()
-v_med = v[["202509", "202512", "202603", "202606"]].mean(axis=1)
-v59 = ben[(ben.COMPETENCIA == "202606") & (ben.FAIXA_REAJ == "59 anos ou mais")].groupby(["REG", "UF"], observed=True).ATIVOS.sum()
-vind = ben[(ben.COMPETENCIA == "202606") & (ben.CONTRATACAO == "Individual ou familiar")].groupby(["REG", "UF"], observed=True).ATIVOS.sum()
+v_med = v[["202512", "202603", "202606", "202609"]].mean(axis=1)
+v59 = ben[(ben.COMPETENCIA == "202609") & (ben.FAIXA_REAJ == "59 anos ou mais")].groupby(["REG", "UF"], observed=True).ATIVOS.sum()
+vind = ben[(ben.COMPETENCIA == "202609") & (ben.CONTRATACAO == "Individual ou familiar")].groupby(["REG", "UF"], observed=True).ATIVOS.sum()
 # reclamações
 nip_ou = nip.groupby(["REG", "UF"]).DEMANDAS.sum()
 nip_cls = nip.pivot_table(index=["REG", "UF"], columns="CLASSE", values="DEMANDAS", aggfunc="sum").fillna(0)
@@ -64,7 +64,7 @@ for uf in sorted(pop.index):
     if uf not in v.index.get_level_values(1):
         continue
     vu = v.xs(uf, level="UF")
-    atual = vu["202606"].dropna()
+    atual = vu["202609"].dropna()
     total = atual.sum()
     share = atual / total
     sel = atual[(share >= 0.01) | (atual >= 5000)].sort_values(ascending=False)
@@ -80,7 +80,7 @@ for uf in sorted(pop.index):
         top = [[t, int(q)] for t, q in temas.sort_values(ascending=False).head(3).items()] if len(temas) else []
         o = {"reg": reg_, "nome": nomes.NOME_EXIBICAO.get(reg_, reg_), "modalidade": nomes.MODALIDADE.get(reg_),
              "porte": nomes.PORTE.get(reg_), "vidas": int(vid), "participacao": r(vid / total),
-             "cresc_12m": r(vid / vu["202506"].get(reg_, float("nan")) - 1) if vu["202506"].get(reg_, 0) else None,
+             "cresc_12m": r(vid / vu["202509"].get(reg_, float("nan")) - 1) if vu["202509"].get(reg_, 0) else None,
              "pct59": r(v59.get(k, 0) / vid), "pct_individual": r(vind.get(k, 0) / vid),
              "reclamacoes": int(n_rec), "rec_por_mil": r(n_rec / den * 1000, 2) if den and den > 0 else None,
              "no_ranking_reclamacoes": bool(vid >= MIN_RANKING), "resolvidas": r(resol), "temas": top,

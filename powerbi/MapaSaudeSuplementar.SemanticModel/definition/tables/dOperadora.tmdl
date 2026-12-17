@@ -8,7 +8,7 @@ table dOperadora
 		displayFolder: 4. Operadoras
 		lineageTag: 0eb00d9c-a934-5d5b-b3d7-8aaff79031bd
 
-	/// Resultado da operação negativo nos 12 meses até jun/2026. Só operadoras do ranking.
+	/// Resultado da operação negativo nos 12 meses até set/2026. Só operadoras do ranking.
 	measure '% com prejuízo na operação' =
 			VAR _ranking = FILTER ( dOperadora, dOperadora[RANKING_OK] = TRUE () )
 			RETURN
@@ -17,7 +17,7 @@ table dOperadora
 		displayFolder: 4. Operadoras
 		lineageTag: 042672f8-80b1-58f7-bdad-a491187729c5
 
-	/// Lucro líquido negativo nos 12 meses até jun/2026. Só operadoras do ranking.
+	/// Lucro líquido negativo nos 12 meses até set/2026. Só operadoras do ranking.
 	measure '% com prejuízo no fim' =
 			VAR _ranking = FILTER ( dOperadora, dOperadora[RANKING_OK] = TRUE () )
 			RETURN

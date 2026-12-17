@@ -13,7 +13,7 @@ from comum import *
 
 SITE = RAIZ / "site" / "dados"
 SITE.mkdir(parents=True, exist_ok=True)
-PER = "2026T2"
+PER = "2026T3"
 
 
 def r(x, n=4):
@@ -78,8 +78,8 @@ def quadro(g):
 
 
 por_mod = {m: quadro(g) for m, g in rk.groupby("MODALIDADE")}
-# capítulo 1: para onde vão os R$ 100 (12 meses até 2026T2, médico-hospitalares)
-# 12m = acumulado 2026T2 + ano 2025 fechado − acumulado 2025T2, conta a conta
+# capítulo 1: para onde vão os R$ 100 (12 meses até 2026T3, médico-hospitalares)
+# 12m = acumulado 2026T3 + ano 2025 fechado − acumulado 2025T3, conta a conta
 def _contas(z):
     x = ler_zip_csv(BRUTOS / "contabeis" / f"{z}.zip")
     x["REG"] = reg(x.REG_ANS)
@@ -87,7 +87,7 @@ def _contas(z):
     return x.assign(v=num_br(x.VL_SALDO_FINAL)).groupby("CD_CONTA_CONTABIL").v.sum()
 
 
-_s = _contas("2T2026") + _contas("4T2025") - _contas("2T2025")
+_s = _contas("3T2026") + _contas("4T2025") - _contas("3T2025")
 _base = _s["31"] + _s["32"]          # contraprestações efetivas: o que os clientes pagaram, líquido de tributos diretos
 _p = {"atendimento": _s["41"], "administracao": _s["46"], "venda": _s["43"],
       "outras": _s["44"] - (_s["33"] + _s["34"] + _s["37"])}
@@ -99,7 +99,7 @@ cada100.update({"aplicacoes": (_s["35"] - _s["45"]) / _base * 100, "patrimonial"
 print("cada R$ 100:", {k: round(v, 2) for k, v in cada100.items()})
 
 mercado = {
-    "atualizado": "16/11/2026", "periodo_contabil": "12 meses até jun/2026", "cada100": cada100,
+    "atualizado": "17/12/2026", "periodo_contabil": "12 meses até set/2026", "cada100": cada100,
     "anos": anos,
     "acumulado": {k: sum(a[k] for a in anos) for k in ("operacao", "aplicacoes", "lucro")},
     "operadoras_ranking": int(len(rk)),
@@ -229,7 +229,7 @@ for porte, gp in rk.assign(flag_glosa=rk.flag_glosa.astype("boolean").fillna(Tru
 tri = sorted(con[con.PERIODO >= "2023T1"].PERIODO.unique())
 sin_tri = con[con.PERIODO.isin(tri)].pivot_table(index="REG", columns="PERIODO", values="sinistralidade_12m")
 vid = mh[mh.COMPETENCIA >= "202303"].groupby(["REG", "COMPETENCIA"]).ATIVOS.sum().unstack()
-uf_op = mh[mh.COMPETENCIA == "202606"].groupby(["REG", "UF"], observed=True).ATIVOS.sum()
+uf_op = mh[mh.COMPETENCIA == "202609"].groupby(["REG", "UF"], observed=True).ATIVOS.sum()
 ops = []
 for o in ind[ind.ATIVA].itertuples():
     reg = o.REG

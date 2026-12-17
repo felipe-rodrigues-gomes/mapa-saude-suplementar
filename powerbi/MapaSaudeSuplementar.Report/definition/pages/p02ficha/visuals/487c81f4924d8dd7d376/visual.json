@@ -199,7 +199,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Como paga a rede (12 meses até jun/2026)'"
+                  "Value": "'Como paga a rede (12 meses até set/2026)'"
                 }
               }
             },
@@ -465,7 +465,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'2026T2'"
+                          "Value": "'2026T3'"
                         }
                       }
                     ]

@@ -1,6 +1,6 @@
 """Reclamações (NIP) por operadora × estado do beneficiário × tema -> fato_nip.parquet
 
-Período: jul/2025 a jun/2026 (o mesmo do IGR e da contabilidade em 12 meses).
+Período: out/2025 a set/2026 (o mesmo do IGR e da contabilidade em 12 meses).
 Só assistência médica: sai a demanda de plano exclusivamente odontológico.
 Excluídas as classificadas "Não se aplica" (duplicidade, beneficiário de outra operadora, dados insuficientes),
 como faz a ANS.
@@ -13,7 +13,7 @@ import io, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from comum import *
 
-INI, FIM = "202507", "202606"
+INI, FIM = "202510", "202609"
 COLS = ["ANO_REFERENCIA", "MES_REFERENCIA", "ASSUNTO", "REGISTRO_OPERADORA", "TIPOS_COBERTURAS_CONTRATADAS",
         "UF_BENEFICIARIO", "CLASSIFICACAO_NIP", "NATUREZA_NIP", "SITUACAO_NIP", "TIPO_PLANO_CONTRATADO"]
 

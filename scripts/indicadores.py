@@ -1,9 +1,9 @@
 """Etapa 3: indicadores por operadora (foto mais recente) -> ind_operadora.parquet
 
 Períodos (alinhados à última informação completa de cada fonte):
-  contábil ........ 12 meses até 2026T2 (jul/25–jun/26)
-  carteira ........ jun/2026 (e média dos fins de trimestre jun/25–jun/26 para valores por vida)
-  reclamações ..... IGR ponderado jul/25–jun/26
+  contábil ........ 12 meses até 2026T3 (out/25–set/26)
+  carteira ........ set/2026 (e média dos fins de trimestre set/25–set/26 para valores por vida)
+  reclamações ..... IGR ponderado out/25–set/26
   IDSS ............ IDSS 2025 (ano-base 2024)
   glosa ........... 2º semestre de 2025
   ressarcimento ... atendimentos de 2024 (2025 ainda incompleto)
@@ -15,9 +15,9 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from comum import *
 
-PER = "2026T2"
-COMPS_12M = ["202506", "202509", "202512", "202603", "202606"]
-COMP_ATUAL, COMP_ANO_ANT = "202606", "202506"
+PER = "2026T3"
+COMPS_12M = ["202509", "202512", "202603", "202606", "202609"]
+COMP_ATUAL, COMP_ANO_ANT = "202609", "202509"
 COMPS_2024 = ["202312", "202403", "202406", "202409", "202412"]
 
 dim = pd.read_parquet(TRATADOS / "dim_operadora.parquet")
@@ -41,7 +41,7 @@ ev = c.ev_conhecidos_12m.where(c.ev_conhecidos_12m > 0)
 for k in ["procedimento", "pacote", "rede_propria", "rede_indireta", "capitation", "orcamento_global", "reembolso"]:
     ind[f"pct_ev_{k}"] = c[f"ev_{k}_12m"].fillna(0) / ev   # conta ausente = forma não usada (0%), desde que haja eventos
 # sinistralidade 12m um ano antes (tendência)
-ind["sinistralidade_ano_ant"] = con[con.PERIODO == "2025T2"].set_index("REG").sinistralidade_12m
+ind["sinistralidade_ano_ant"] = con[con.PERIODO == "2025T3"].set_index("REG").sinistralidade_12m
 
 # ---------- carteira
 mh = ben[ben.COBERTURA == "MH"]
@@ -63,7 +63,7 @@ ind["receita_vida_mes"] = ind.contraprest_efet / ind.vidas_mh_media_12m / 12
 ind["custo_vida_mes"] = ind.desp_assist / ind.vidas_mh_media_12m / 12
 
 # ---------- reclamações (IGR ponderado no período)
-i = igr[(igr.COBERTURA == "MH") & igr.COMPETENCIA.between("202507", "202606")]
+i = igr[(igr.COBERTURA == "MH") & igr.COMPETENCIA.between("202510", "202609")]
 g = i.groupby("REG")[["QTD_RECLAMACOES", "QTD_BENEFICIARIOS"]].sum()
 ind["igr_12m"] = g.QTD_RECLAMACOES / g.QTD_BENEFICIARIOS * 1e5
 ind["reclamacoes_12m"] = g.QTD_RECLAMACOES
